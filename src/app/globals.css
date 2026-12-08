@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  --color-paper: #f3efe4;
+  --color-paper-deep: #e6dece;
+  --color-card: #fffdf8;
+  --color-ink: #1c1915;
+  --color-ink-soft: #5e584e;
+  --color-line: #e3d8c6;
+  --color-clay: #c4512c;
+  --color-clay-deep: #8f3418;
+  --color-pine: #1e4636;
+  --color-pine-soft: #e6f1ea;
+  --color-brass: #8d6424;
+  --color-warn-soft: #f8efd4;
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(900px 420px at 0% -10%, rgba(196, 81, 44, 0.12), transparent 55%),
+    radial-gradient(700px 380px at 100% 0%, rgba(30, 70, 54, 0.08), transparent 50%),
+    var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: #f0c7b6;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-clay);
+  outline-offset: 3px;
+}
+
+.eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-clay-deep);
+}
+
+.display {
+  font-family: var(--font-serif);
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0.55rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  transition: background 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--color-ink);
+  color: #f7f1e6;
+}
+
+.btn-primary:hover {
+  background: #322b24;
+}
+
+.btn-clay {
+  background: var(--color-clay);
+  color: white;
+}
+
+.btn-clay:hover {
+  background: var(--color-clay-deep);
+}
+
+.btn-line {
+  background: transparent;
+  border-color: var(--color-line);
+  color: var(--color-ink);
+}
+
+.btn-line:hover {
+  background: white;
+}
+
+.btn-pine {
+  background: var(--color-pine);
+  color: #f3faf6;
+}
+
+.btn-pine:hover {
+  background: #163628;
+}
+
+.field {
+  width: 100%;
+  border: 1px solid var(--color-line);
+  background: white;
+  border-radius: 0.9rem;
+  padding: 0.75rem 0.9rem;
+  color: var(--color-ink);
+}
+
+.field:focus {
+  outline: 2px solid var(--color-clay);
+  outline-offset: 1px;
+}
+
+.card {
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: 1.25rem;
+  box-shadow: 0 1px 0 rgba(28, 25, 21, 0.04);
+}
+
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1.5px dashed var(--color-pine);
+  color: var(--color-pine);
+  border-radius: 999px;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
