@@ -22,6 +22,9 @@ export function Dashboard() {
         <p className="mt-2 max-w-2xl text-ink-soft">
           Find the people, read the draft, copy it, and mark it sent. The board keeps the rest.
         </p>
+        <Link href="/workspace/gig-bids" className="btn btn-line mt-4">
+          Draft a gig proposal
+        </Link>
       </div>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         {STAGE_META.map((stage) => (

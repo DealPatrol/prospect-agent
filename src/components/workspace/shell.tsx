@@ -14,6 +14,7 @@ const links = [
   { href: "/workspace/icp", label: "ICP" },
   { href: "/workspace/prospects", label: "Prospects" },
   { href: "/workspace/pipeline", label: "Pipeline" },
+  { href: "/workspace/gig-bids", label: "Gig Bids" },
   { href: "/workspace/settings", label: "Booking" },
 ];
 
@@ -56,12 +57,12 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-full">
-      <div className="mx-auto grid max-w-6xl gap-6 px-4 py-5 md:grid-cols-[200px_1fr] md:px-6">
-        <aside className="flex flex-col gap-5">
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-[minmax(0,1fr)] gap-6 px-4 py-5 md:grid-cols-[200px_minmax(0,1fr)] md:px-6">
+        <aside className="flex min-w-0 flex-col gap-5">
           <Link href="/" className="font-serif text-2xl tracking-tight">
             {brand.name}
           </Link>
-          <nav className="flex gap-2 overflow-x-auto md:flex-col">
+          <nav className="flex min-w-0 gap-2 overflow-x-auto md:flex-col">
             <Suspense fallback={links.map((link) => (
               <span key={link.href} className="px-3 py-2 text-sm text-ink-soft">
                 {link.label}

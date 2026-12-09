@@ -2,8 +2,11 @@ import { getUserFromSession } from "@/lib/auth";
 import { databaseConfigured } from "@/lib/db";
 import { enrichFromPublicWeb } from "@/lib/enrich";
 import { asRecord, error, json, readJson, sameOrigin } from "@/lib/http";
+import { enforceAiLimit } from "@/lib/rate-limit";
 
 export async function POST(request: Request) {
+  const limited = enforceAiLimit(request);
+  if (limited) return limited;
   if (!sameOrigin(request)) return error("Bad origin.", 403);
   if (databaseConfigured()) {
     const user = await getUserFromSession();

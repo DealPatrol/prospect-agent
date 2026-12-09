@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsx --test src/lib/csv.test.ts src/lib/ssrf.test.ts src/lib/messages-template.test.ts",
+    "test": "tsx --test src/lib/csv.test.ts src/lib/ssrf.test.ts src/lib/messages-template.test.ts src/lib/rate-limit.test.ts src/lib/gigs/gigs.test.ts",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate"
   },

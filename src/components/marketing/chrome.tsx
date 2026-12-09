@@ -5,6 +5,7 @@ import { brand } from "@/config/brand";
 const links = [
   { href: "/#how", label: "How it works" },
   { href: "/#uses", label: "Use cases" },
+  { href: "/gig-bids", label: "Gig Bids" },
   { href: "/#pricing", label: "Pricing" },
   { href: "/#faq", label: "FAQ" },
 ];
@@ -52,6 +53,9 @@ export function SiteFooter() {
           {brand.name}. Built for {brand.owner}&apos;s outreach, and for anyone who sells the same way.
         </p>
         <div className="flex gap-4">
+          <Link href="/gig-bids" className="hover:text-ink">
+            Gig Bids
+          </Link>
           <Link href="/privacy" className="hover:text-ink">
             Privacy
           </Link>
