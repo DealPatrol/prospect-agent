@@ -29,6 +29,12 @@ export default function TermsPage() {
           messages. The product is built not to do those things, because they violate LinkedIn&apos;s terms.
           Profile URLs are only links you open.
         </p>
+        <h2 className="font-serif text-2xl">Marketplaces</h2>
+        <p>
+          Gig Bids drafts proposals for Upwork, Thumbtack, Angi, and similar sites. You copy the draft and
+          submit it yourself. The product does not log in to those sites, does not scrape behind a login, and
+          does not submit, bid, or message for you. Those sites forbid automated bidding.
+        </p>
         <h2 className="font-serif text-2xl">Public websites</h2>
         <p>
           Enrichment fetches public company pages you supply. Do not point it at private networks, login

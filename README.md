@@ -1,6 +1,6 @@
 # Prospect Agent
 
-An AI SDR workspace: describe an offer, import prospects, enrich them from public company websites, and copy the messages yourself. LinkedIn is never logged into and never automated.
+An AI SDR workspace: describe an offer, import prospects, enrich them from public company websites, and copy the messages yourself. LinkedIn is never logged into and never automated. Gig Bids drafts Upwork, Thumbtack, and Angi proposals the same way: you copy the proposal and submit it yourself. The app does not log in to those marketplaces or send bids.
 
 Rename the product in `src/config/brand.ts`.
 
@@ -39,4 +39,6 @@ The first request that needs the database creates tables if they are missing. Ac
 - `/workspace/prospects/[id]` messages, copy, and reply helper
 - `/workspace/pipeline` stages
 - `/workspace/settings` booking link
+- `/gig-bids` Gig Bids landing page
+- `/workspace/gig-bids` voice profile, pasted jobs, optional public feed, proposal drafts
 - `/sitemap.xml`, `/robots.txt`, and the Open Graph image

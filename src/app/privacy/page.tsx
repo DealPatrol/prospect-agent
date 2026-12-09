@@ -25,26 +25,30 @@ export default function PrivacyPage() {
         <p>
           If a database is configured, an account stores your name, email, and a hashed password. The
           workspace stores your offer, ideal customer, booking link, prospect rows you paste or upload, the
-          public-page summary, and the message drafts. The waitlist stores an email and a plan name. No card
-          is collected, because this preview does not charge anyone.
+          public-page summary, and the message drafts. Gig Bids stores the skills, rate, portfolio links,
+          past proposals, and tone you save, plus job text you paste and the proposal drafts. The waitlist
+          stores an email and a plan name. No card is collected, because this preview does not charge anyone.
         </p>
         <h2 className="font-serif text-2xl">What stays in the browser</h2>
         <p>
-          Without DATABASE_URL, the same workspace is saved in localStorage on your device. It is not sent to
-          a database. Clearing site data removes it.
+          Without DATABASE_URL, the workspace and Gig Bids are saved in localStorage on your device. They are
+          not sent to a database. Clearing site data removes them.
         </p>
         <h2 className="font-serif text-2xl">Public pages</h2>
         <p>
           When you add a company website, the server fetches that public page and extracts the business name,
           a short description, a location, and a few signals. LinkedIn profile URLs are stored so you can open
           them. They are not requested. {brand.name} does not log in to LinkedIn and does not automate your
-          account.
+          account. A job URL or a public RSS or Atom URL is fetched only when you ask, and only if it is a
+          public page. Login walls are not bypassed. Upwork, Thumbtack, and Angi are not logged into, and
+          bids are not submitted.
         </p>
         <h2 className="font-serif text-2xl">AI</h2>
         <p>
           When AI_GATEWAY_API_KEY or a Vercel OIDC token is present, drafts are generated through the Vercel
-          AI Gateway. The prompt includes your ICP and the public-page summary, not your password. Without a
-          key, drafts are templates and the product says so.
+          AI Gateway. Outreach prompts include your ICP and the public-page summary. Gig proposal prompts
+          include your voice profile and the job text you supplied. Prompts do not include your password.
+          Without a key, drafts are templates and the product says so. AI routes are rate limited.
         </p>
         <h2 className="font-serif text-2xl">Selling data</h2>
         <p>Prospect lists and account data are not sold.</p>
