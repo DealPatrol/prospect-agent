@@ -4,6 +4,7 @@ import { brand } from "@/config/brand";
 import { MarketingShell } from "@/components/marketing/chrome";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/privacy" },
   title: "Privacy",
   description: `How ${brand.name} handles account data, prospect lists, and public web pages.`,
 };

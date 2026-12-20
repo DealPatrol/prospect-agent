@@ -57,14 +57,14 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
       <div>
         <h1 className="display text-4xl">{mode === "login" ? "Sign in" : "Create an account"}</h1>
         <p className="mt-2 text-sm text-ink-soft">
-          Email and password, stored in Neon when DATABASE_URL is set.
+          {mode === "login" ? "Welcome back. Your prospects and drafts are waiting." : "Keep your prospects and drafts on any device."}
         </p>
       </div>
       {status?.persistence === "local" ? (
         <div className="card p-4 text-sm leading-6">
-          <p>Accounts are off until DATABASE_URL points at Neon. The workspace still works in this browser.</p>
+          <p>Accounts are not open yet. You don&apos;t need one: the full workspace runs free and saves in this browser.</p>
           <Link href="/workspace" className="btn btn-clay mt-3">
-            Continue without an account
+            Start free, no account
           </Link>
         </div>
       ) : null}

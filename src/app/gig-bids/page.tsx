@@ -49,10 +49,11 @@ const steps = [
 ];
 
 export const metadata: Metadata = {
-  title: "Gig Bids",
+  title: "Gig Bids: AI proposal writer for Upwork, Thumbtack and Angi",
   description,
+  alternates: { canonical: "/gig-bids" },
   openGraph: {
-    title: "Gig Bids",
+    title: "Gig Bids: AI proposal writer for Upwork, Thumbtack and Angi",
     description,
     url: absoluteUrl("/gig-bids"),
   },

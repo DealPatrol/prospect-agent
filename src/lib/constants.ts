@@ -4,10 +4,10 @@ export const WAITLIST_KEY = "prospect-agent:waitlist";
 export const IMPORT_LIMIT = 50;
 
 export const AI_MISSING_NOTICE =
-  "AI writing is off until AI_GATEWAY_API_KEY is set. This draft is a template built from your ICP and the public page, not a language model.";
+  "AI writing is not switched on here yet, so this draft is a template built from your ideal customer and the public page. Edit it before you send.";
 
 export const AI_FAILURE_NOTICE =
-  "The AI Gateway request failed, so this draft is a template built from your ICP and the public page. Check AI_GATEWAY_API_KEY and try again.";
+  "The AI writer did not answer, so this draft is a template built from your ideal customer and the public page. Try again in a minute, or edit this one.";
 
 /** Fast short-copy model from the live AI Gateway catalog. Override with AI_GATEWAY_MODEL. */
 export const DEFAULT_GATEWAY_MODEL = "openai/gpt-5.4-mini";

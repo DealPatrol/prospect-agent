@@ -43,7 +43,7 @@ export default function OpenGraphImage() {
         <div style={{ display: "flex", flexDirection: "column", gap: 20, maxWidth: 980 }}>
           <div style={{ fontSize: 64, lineHeight: 1.05, letterSpacing: -1.5 }}>{brand.tagline}</div>
           <div style={{ fontSize: 28, color: "#e7d7c4" }}>
-            Public websites only. You hit send. LinkedIn stays logged out.
+            No cold calls. The message is written for you. You hit send.
           </div>
         </div>
       </div>

@@ -72,8 +72,8 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
             </Suspense>
           </nav>
           <div className="mt-auto hidden text-xs leading-5 text-ink-soft md:block">
-            <p>{status?.persistence === "database" ? "Saved in Neon" : "Saved in this browser"}</p>
-            <p>{status?.aiConfigured ? "AI Gateway connected" : "Templates until the AI key is set"}</p>
+            <p>{status?.persistence === "database" ? "Saved to your account" : "Saved in this browser"}</p>
+            <p>{status?.aiConfigured ? "AI writing on" : "Template drafts"}</p>
             {status?.user ? (
               <button type="button" className="mt-2 underline" onClick={logout}>
                 Sign out {status.user.name}
@@ -88,8 +88,8 @@ export function WorkspaceShell({ children }: { children: React.ReactNode }) {
           ) : null}
           {status?.persistence === "local" ? (
             <p className="mb-4 rounded-2xl bg-pine-soft px-4 py-3 text-sm leading-6 text-pine">
-              This demo keeps the workspace in this browser. Set DATABASE_URL to a Neon Postgres connection
-              string to turn on email and password accounts.
+              No account needed. Your offer, prospects, and drafts are saved in this browser on this device,
+              so use the same browser when you come back.
             </p>
           ) : null}
           {error ? (

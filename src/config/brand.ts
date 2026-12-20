@@ -4,10 +4,11 @@
 export const brand = {
   name: "Prospect Agent",
   shortName: "Prospect",
-  tagline:
-    "An AI SDR that finds prospects and writes the messages — you just hit send",
+  tagline: "Get new customers without cold calling",
+  promise:
+    "Find businesses that fit your offer, get a short message written in your voice, and send it yourself. No phone calls, no scripts, no bots on your accounts.",
   description:
-    "Paste a list or a public company website. Prospect Agent reads the page, drafts a connection note and follow-ups in your voice, and tracks the conversation. You copy the message and send it yourself.",
+    "Prospect Agent reads a business's public website, writes a short intro note and follow-ups in your voice, and tracks who replied. No cold calls: you copy the message and send it yourself.",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
   supportEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "",
   owner: "Cole Collins",

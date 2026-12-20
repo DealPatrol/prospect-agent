@@ -1,8 +1,19 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { brand, plans, useCases } from "@/config/brand";
 import { MarketingShell } from "@/components/marketing/chrome";
 import { WaitlistForm } from "@/components/marketing/waitlist-form";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
+const noCallPoints = [
+  "Paste a list or a few company websites. No buying lead lists.",
+  "Get a short intro note and two follow-ups that sound like you.",
+  "Copy, send from your own email or LinkedIn, and track who replied.",
+];
 
 const steps = [
   {
@@ -37,12 +48,16 @@ const faqs = [
     a: "From public pages you provide. The app fetches the company website, then pulls the business name, what they do, location, and a few signals from that page. A LinkedIn URL is stored so you can open it. It is not requested.",
   },
   {
-    q: "What if I have no API key or database yet?",
-    a: "The workspace still runs. Without AI_GATEWAY_API_KEY, drafts are templates from your ICP and the public page, and the screen says so. Without DATABASE_URL, the workspace is saved in this browser instead of Neon.",
+    q: "Do I have to make phone calls?",
+    a: "No. Prospect Agent is built for people who would rather write than dial. It finds the angle from a business's own website, writes a short note and follow-ups, and you send them by email or LinkedIn when it suits you. A reply that wants to talk gets your booking link, so the call is one they asked for.",
+  },
+  {
+    q: "Do I need an account or any setup?",
+    a: "No. Open the workspace and start. Your offer, prospects, and drafts save in this browser on this device. If AI writing is not switched on, drafts are built from a template using your offer and the public page, and the screen tells you so.",
   },
   {
     q: "Does joining the waitlist charge my card?",
-    a: "No. Starter is shown at $29/mo and Pro at $79/mo so you can see the offer. The buttons join a waitlist. This preview does not create Stripe products or take payment. While you wait, the workspace includes the full product.",
+    a: "No. Starter is $29/mo and Pro is $79/mo once paid plans open. The buttons only join the waitlist, and no card is taken. Until then, the workspace includes every feature for free.",
   },
   {
     q: "How does the booking link get into the message?",
@@ -71,6 +86,16 @@ const jsonLd = {
   url: brand.siteUrl,
 };
 
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+};
+
 export default function HomePage() {
   return (
     <MarketingShell>
@@ -78,19 +103,32 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }}
+      />
       <section className="mx-auto grid max-w-6xl items-end gap-12 px-5 py-16 lg:grid-cols-[1.15fr_0.85fr] lg:py-24">
         <div>
-          <p className="stamp">No LinkedIn automation</p>
+          <p className="stamp">No cold calls · No bots on your accounts</p>
           <h1 className="display mt-5 max-w-3xl text-5xl text-ink md:text-6xl">{brand.tagline}</h1>
-          <p className="mt-6 max-w-xl text-lg leading-8 text-ink-soft">{brand.description}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/workspace" className="btn btn-clay">
-              Open the workspace
+          <p className="mt-6 max-w-xl text-lg leading-8 text-ink-soft">{brand.promise}</p>
+          <ul className="mt-6 grid max-w-xl gap-2 text-base">
+            {noCallPoints.map((point) => (
+              <li key={point} className="flex gap-3">
+                <span aria-hidden className="mt-1 font-bold text-clay">✓</span>
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Link href="/workspace" className="btn btn-clay text-base">
+              Start free, no signup
             </Link>
-            <Link href="#pricing" className="btn btn-line">
-              See pricing
+            <Link href="#how" className="btn btn-line">
+              See how it works
             </Link>
           </div>
+          <p className="mt-3 text-sm text-ink-soft">Runs in your browser. No card, no account, no cold calls.</p>
         </div>
         <aside className="card relative overflow-hidden p-5 sm:p-6" aria-label="Example draft">
           <div className="absolute inset-y-0 left-0 w-1.5 bg-clay" />
@@ -98,10 +136,9 @@ export default function HomePage() {
           <p className="mt-3 font-serif text-2xl">Mara Ellison</p>
           <p className="text-sm text-ink-soft">Owner · Ellison Roofing · Huntsville</p>
           <p className="mt-4 text-sm leading-6">
-            Hi Mara — I work with owners in home services. Mentions emergency service. An AI receptionist
-            that answers when the crew is on a roof.
+            Hi Mara, saw Ellison Roofing does emergency calls around Huntsville. When the crew is up on a roof, who answers the phone? I set up AI receptionists that book those jobs. Open to a quick look?
           </p>
-          <p className="mt-3 text-xs text-ink-soft">248 / 300 characters · connection note</p>
+          <p className="mt-3 text-xs text-ink-soft">192 / 300 characters · connection note</p>
           <div className="mt-4 flex flex-wrap gap-2">
             <span className="btn btn-primary pointer-events-none">Copy note</span>
             <span className="btn btn-line pointer-events-none">Open profile</span>
@@ -143,7 +180,7 @@ export default function HomePage() {
           <p className="mt-3 max-w-3xl text-lg leading-8 text-[#d7ebe1]">
             {brand.name} does not log in, scrape, connect, or message. It reads public company websites
             you give it, writes the words, and leaves the send button to you. That is the whole point of
-            an SDR you still operate.
+            an assistant you still drive.
           </p>
         </div>
       </section>
@@ -151,8 +188,8 @@ export default function HomePage() {
       <section id="pricing" className="mx-auto max-w-6xl px-5 py-12">
         <h2 className="display text-4xl">Pricing</h2>
         <p className="mt-3 max-w-2xl text-ink-soft">
-          Display only. Joining the list does not start a subscription. The workspace you open today
-          includes every feature, including the reply helper.
+          Paid plans are not open yet. Joining the waitlist takes no card. The workspace you open today
+          includes every feature for free, including the reply helper.
         </p>
         <div className="mt-8 grid gap-4 lg:grid-cols-2">
           {plans.map((plan) => (

@@ -4,6 +4,7 @@ import { brand } from "@/config/brand";
 import { MarketingShell } from "@/components/marketing/chrome";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/terms" },
   title: "Terms",
   description: `Terms for using ${brand.name}.`,
 };

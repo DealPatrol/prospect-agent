@@ -49,7 +49,7 @@ export function WaitlistForm({ defaultPlan = "pro" }: { defaultPlan?: "starter" 
         <p className="mt-2 text-ink-soft">
           {done === "database"
             ? "We saved your email with the plan you picked. Nothing was charged."
-            : "Saved in this browser. Connect Neon with DATABASE_URL and the next signup is stored on the server. Nothing was charged."}
+            : "Thanks. Paid plans are not open yet, so nothing was charged and your email was not stored. Every feature is free in the workspace right now."}
         </p>
       </div>
     );
